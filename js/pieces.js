@@ -40,7 +40,7 @@
   const cache = {};
   function url(type, color, fin) {
     const k = type + color + fin;
-    if (!cache[k]) cache[k] = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(type, color, fin)) + '")';
+    if (!cache[k]) cache[k] = "url('data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg(type, color, fin)).replace(/'/g, '%27') + "')";
     return cache[k];
   }
   G.Pieces = { svg, url, FIN: Object.keys(FIN) };

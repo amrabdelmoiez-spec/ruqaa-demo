@@ -81,8 +81,8 @@ input{font-family:inherit}
 .hello{display:flex;align-items:center;gap:12px;padding:calc(16px + var(--safe-t)) 18px 4px}
 .hello .av{width:46px;height:46px;border-radius:15px;background:url(img/icon.png) center/cover;box-shadow:0 6px 20px rgba(232,194,122,.25)}
 .hello b{display:block;font-size:18px}.hello span{font-size:13px;color:var(--tx3)}
-.hero{position:relative;height:250px;margin:14px 18px 0;border-radius:26px;overflow:hidden;background:url(img/king.jpg) center 35%/cover;border:1px solid rgba(232,194,122,.25)}
-.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,13,.2),rgba(4,12,13,.85) 75%),linear-gradient(0deg,rgba(4,12,13,.9),transparent 55%)}
+.hero{position:relative;height:250px;margin:14px 18px 0;border-radius:26px;overflow:hidden;background:#050c0d url(img/king.jpg) 0% 36%/auto 185% no-repeat;border:1px solid rgba(232,194,122,.25)}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,13,0) 25%,rgba(4,12,13,.8) 62%),linear-gradient(0deg,rgba(4,12,13,.75),transparent 45%)}
 .hero .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,231,170,.18) 45%,transparent 60%);transform:translateX(-100%);animation:shine 4.5s 1s infinite}
 @keyframes shine{0%{transform:translateX(100%)}35%,100%{transform:translateX(-100%)}}
 .hero .in{position:absolute;inset:auto 0 0 0;padding:20px}
@@ -306,5 +306,6 @@ input{font-family:inherit}
 .fin.on{border-color:var(--gold)}
 .fin .pc-ic{width:36px;height:36px}.fin span{width:100%;text-align:center;font-size:13px;font-weight:700;margin-top:4px}
 
-#toast{position:absolute;left:50%;top:calc(18px + var(--safe-t));transform:translate(-50%,-140%);z-index:70;background:rgba(14,32,36,.95);border:1px solid rgba(232,194,122,.35);padding:11px 18px;border-radius:16px;font-weight:700;font-size:14px;transition:transform .35s cubic-bezier(.2,1.2,.4,1);white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:absolute;left:50%;top:calc(18px + var(--safe-t));transform:translate(-50%,-140%);visibility:hidden;z-index:70;background:rgba(14,32,36,.95);border:1px solid rgba(232,194,122,.35);padding:11px 18px;border-radius:16px;font-weight:700;font-size:14px;transition:transform .35s cubic-bezier(.2,1.2,.4,1);white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+#view.nogap>.screen{height:100%}

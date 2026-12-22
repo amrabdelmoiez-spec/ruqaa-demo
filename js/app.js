@@ -280,7 +280,7 @@
     let lv = S.lastLevel || 3, col = 1;
     const draw = () => {
       const L = D.LEVELS[lv - 1];
-      sheet(`<h2>ضد الذكاء الاصطناعي</h2><p class="muted small">اختر المستوى واللون، واللعبة تشتغل بدون إنترنت.</p>
+      sheet(`<h2>ضد الذكاء الاصطناعي</h2><p class="muted small">اختر المستوى واللون، واللعبة تعمل بدون إنترنت.</p>
         <div class="lab">المستوى</div><div class="lvl">${D.LEVELS.map((l, i) => `<button class="${i + 1 === lv ? 'on' : ''}" data-lv="${i + 1}">${i + 1}<i style="background:hsl(${160 - i * 16},70%,55%)"></i></button>`).join('')}</div>
         <div class="card lvinfo">${ic(['p', 'p', 'n', 'n', 'b', 'b', 'r', 'r', 'q', 'k'][lv - 1], 'b')}<div style="flex:1"><b>${L.n}</b><div class="muted small">${L.d}</div><div class="meter">${D.LEVELS.map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div></div>
         <div class="lab">تلعب بـ</div><div class="seg">
@@ -823,7 +823,7 @@
     ];
     let i = 0;
     const el = document.createElement('div'); el.className = 'onb';
-    el.innerHTML = sl.map((s, k) => `<div class="sl ${k ? '' : 'on'}" style="background-image:url(${s[0]})"></div>`).join('') + `<button class="skip">تخطي</button><div class="tx"><div class="dots">${sl.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div><h2></h2><p></p><button class="btn gold" id="onn">التالي</button></div>`;
+    el.innerHTML = sl.map((s, k) => `<div class="sl ${k ? '' : 'on'}" style="background-image:url(${s[0]});background-position:center ${k === 1 ? '85%' : '40%'}"></div>`).join('') + `<button class="skip">تخطي</button><div class="tx"><div class="dots">${sl.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div><h2></h2><p></p><button class="btn gold" id="onn">التالي</button></div>`;
     $('#app').appendChild(el);
     const show = () => { $$('.sl', el).forEach((s, k) => s.classList.toggle('on', k === i)); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k === i)); $('h2', el).textContent = sl[i][1]; $('p', el).textContent = sl[i][2]; $('#onn').textContent = i === sl.length - 1 ? 'ابدأ اللعب' : 'التالي'; };
     const finish = () => { S.onboard = true; save(); el.style.transition = 'opacity .4s'; el.style.opacity = 0; setTimeout(() => el.remove(), 400); done(); };
