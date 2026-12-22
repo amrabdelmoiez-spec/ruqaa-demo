@@ -412,7 +412,8 @@
   // ----- board rendering -----
   let pieceEls = {};
   const sqXY = s => { const f = s & 7, r = s >> 3; return G.flipped ? [7 - f, r] : [f, 7 - r]; };
-  const place = (el, s) => { const [x, y] = sqXY(s); el.style.transform = `translate(${x * 100}%,${y * 100}%)`; };
+  const rot = el => G.vmode === 'face' && el.classList.contains('b') ? ' rotate(180deg)' : '';
+  const place = (el, s) => { const [x, y] = sqXY(s); el.style.transform = `translate(${x * 100}%,${y * 100}%)` + rot(el); };
   function buildBoard() {
     const sqs = $$('#board .sq');
     sqs.forEach((el, i) => {
@@ -531,7 +532,7 @@
       if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
       drag.moved = true; drag.el.classList.add('drag');
       const r = bd.getBoundingClientRect(), w = r.width / 8;
-      drag.el.style.transform = `translate(${e.clientX - r.left - w / 2}px,${e.clientY - r.top - w * 0.7}px)`;
+      drag.el.style.transform = `translate(${e.clientX - r.left - w / 2}px,${e.clientY - r.top - w * 0.7}px)` + rot(drag.el);
     });
     const up = e => {
       if (!drag) return; const d = drag; drag = null; d.el.classList.remove('drag');

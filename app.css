@@ -196,7 +196,6 @@ input{font-family:inherit}
 .pc.drag{transition:none;z-index:9;filter:drop-shadow(0 12px 10px rgba(0,0,0,.45));background-size:110%}
 .pc.out{animation:out .35s forwards}
 @keyframes out{to{opacity:0;scale:.4}}
-.face .pc.b{rotate:180deg}
 .burst{position:absolute;width:12.5%;height:12.5%;pointer-events:none;z-index:8}
 .burst i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:9px;background:var(--gold);animation:bp .6s ease-out forwards}
 @keyframes bp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
