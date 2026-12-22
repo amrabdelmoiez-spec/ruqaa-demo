@@ -1,0 +1,36 @@
+name: Build Android app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Copy web demo into the app
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp -r index.html app.css js manifest.json fonts img android/app/src/main/assets/www/
+      - name: Build
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+      - name: Rename
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ruqaa.apk
+      - name: Publish download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app
+          name: Ruqaa Android
+          body: Ruqaa offline chess demo for Android.
+          files: ruqaa.apk
+          make_latest: true
