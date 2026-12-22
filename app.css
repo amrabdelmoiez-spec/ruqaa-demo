@@ -309,3 +309,6 @@ input{font-family:inherit}
 #toast{position:absolute;left:50%;top:calc(18px + var(--safe-t));transform:translate(-50%,-140%);visibility:hidden;z-index:70;background:rgba(14,32,36,.95);border:1px solid rgba(232,194,122,.35);padding:11px 18px;border-radius:16px;font-weight:700;font-size:14px;transition:transform .35s cubic-bezier(.2,1.2,.4,1);white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 #view.nogap>.screen{height:100%}
+
+#ptop{margin-top:auto}
+.tier.knight{background-position:center 85%}

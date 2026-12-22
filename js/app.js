@@ -202,7 +202,7 @@
       <div class="sumbar"><div class="card">${ic('k', 'w')}<div><b>${stagesDone()} / ${D.STAGES.length}</b><span>مرحلة مكتملة</span></div></div><div class="card">${STAR(true).replace('<svg', '<svg style="width:28px;height:28px"')}<div><b>${starsTotal()}</b><span>من ${D.STAGES.length * 3} نجمة</span></div></div></div>`;
       const ns = nextStage();
       D.TIERS.forEach((t, ti) => {
-        h += `<div class="tier" style="background-image:url(${t.img})"><div class="t"><small>المستوى ${ti + 1}</small><b>${t.n}</b><span>${t.d}</span></div></div><div class="path">`;
+        h += `<div class="tier" style="background-image:url(${t.img});background-position:center ${ti === 1 ? '85%' : '50%'}"><div class="t"><small>المستوى ${ti + 1}</small><b>${t.n}</b><span>${t.d}</span></div></div><div class="path">`;
         D.STAGES.filter(s => s.id >= t.from && s.id < t.from + 3).forEach(s => {
           const st = S.stages[s.id], lock = !unlocked(s.id), cls = lock ? 'lock' : (st && st.stars ? 'done' : (s.id === ns.id ? 'cur' : ''));
           let stars = ''; for (let i = 0; i < 3; i++) stars += STAR(st && st.stars > i);
@@ -461,14 +461,16 @@
     // captured pieces & material
     const cnt = { 1: [0, 0, 0, 0, 0, 0, 0], '-1': [0, 0, 0, 0, 0, 0, 0] };
     for (let s = 0; s < 64; s++) { const v = pos.b[s]; if (v) cnt[v > 0 ? 1 : -1][Math.abs(v)]++; }
-    const init = [0, 8, 2, 2, 2, 1, 1], val = [0, 1, 3, 3, 5, 9, 0];
+    const st0 = E.fromFen(G.start), init = { 1: [0, 0, 0, 0, 0, 0, 0], '-1': [0, 0, 0, 0, 0, 0, 0] }, val = [0, 1, 3, 3, 5, 9, 0];
+    for (let s = 0; s < 64; s++) { const v = st0.b[s]; if (v) init[v > 0 ? 1 : -1][Math.abs(v)]++; }
     let mat = { 1: 0, '-1': 0 };
     [1, -1].forEach(c => { for (let t = 1; t <= 5; t++) mat[c] += cnt[c][t] * val[t]; });
     [1, -1].forEach(side => {
       const el = $('[data-caps="' + side + '"]'); if (!el) return;
       const opp = -side; let h = '';
-      for (const t of [5, 4, 3, 2, 1]) { const n = Math.max(0, init[t] - cnt[opp][t]); for (let i = 0; i < n; i++) h += `<i style="background-image:${pcUrl('pnbrqk'[t - 1], opp > 0 ? 'w' : 'b')}"></i>`; }
-      const adv = mat[side] - mat[opp];
+      for (const t of [5, 4, 3, 2, 1]) { const n = Math.max(0, init[opp][t] - cnt[opp][t]); for (let i = 0; i < n; i++) h += `<i style="background-image:${pcUrl('pnbrqk'[t - 1], opp > 0 ? 'w' : 'b')}"></i>`; }
+      let adv = mat[side] - mat[opp];
+      if (G.mode === 'puzzle') adv = 0;
       el.innerHTML = (adv > 0 ? `<em>+${adv}</em>` : '') + h;
     });
     const st = $('#gst');
@@ -633,7 +635,8 @@
       think(G.pos, { depth: 5, time: 1400 }, r => {
         G.busy = false; b.classList.remove('hl'); if (!r.move) return;
         showArrow(r.move); sqEl(E.FROM(r.move)).classList.add('hint-f'); sqEl(E.TO(r.move)).classList.add('hint-t');
-        toast('اقتراح: ' + G.pos.san(r.move)); SND.check();
+        const nm = ['', 'البيدق', 'الحصان', 'الفيل', 'الطابية', 'الوزير', 'الملك'][Math.abs(G.pos.b[E.FROM(r.move)])];
+        toast('اقتراح: حرّك ' + nm + ' إلى ' + E.sqName(E.TO(r.move))); SND.check();
       });
       return;
     }
